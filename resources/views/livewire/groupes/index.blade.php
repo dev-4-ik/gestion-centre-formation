@@ -7,7 +7,7 @@
             <h1 class="text-2xl font-bold text-white">Groups</h1>
             <p class="text-slate-500 text-sm mt-1">Manage training groups</p>
         </div>
-        <button wire:click="openCreate"
+        <button type="button" wire:click="openCreate"
                 class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -21,10 +21,10 @@
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
-            <input wire:model.live.debounce.300ms="search" type="text" placeholder="Search groups…"
+            <input wire:model.debounce.300ms="search" type="text" placeholder="Search groups…"
                    class="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 focus:border-brand-600 text-white text-sm rounded-xl outline-none transition-colors placeholder-slate-600" />
         </div>
-        <select wire:model.live="filterFormation"
+        <select wire:model="filterFormation"
                 class="bg-slate-900 border border-slate-800 focus:border-brand-600 text-white text-sm px-3.5 py-2.5 rounded-xl outline-none transition-colors">
             <option value="">All Formations</option>
             @foreach ($formations as $f)

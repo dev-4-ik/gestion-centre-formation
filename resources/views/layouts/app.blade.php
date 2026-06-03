@@ -35,7 +35,7 @@
 
     @livewireStyles
     <style>
-        css[x-cloak] { display: none !important; }
+        [x-cloak] { display: none !important; }
         .sidebar-link { @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all duration-150 text-sm font-medium; }
         .sidebar-link.active { @apply text-white bg-slate-800 border-l-2 border-brand-500; }
     </style>
@@ -154,6 +154,6 @@
 </div>
 
 @livewireScripts
-<script src="//unpkg.com/alpinejs" defer></script>
+<script src="https://unpkg.com/alpinejs" defer></script>
 </body>
 </html>

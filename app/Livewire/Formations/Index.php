@@ -53,18 +53,20 @@ class Index extends Component
     }
 
     public function save(): void
-    {
-        $this->validate();
+{
+    $this->validate();
 
-        Formation::updateOrCreate(
-            ['id' => $this->formationId],
-            ['intitule' => $this->intitule, 'duree' => $this->duree]
-        );
+    $isEdit = (bool) $this->formationId; // احفظها قبل الـ reset
 
-        $this->showModal = false;
-        $this->reset(['formationId', 'intitule', 'duree']);
-        session()->flash('success', $this->formationId ? 'Formation updated.' : 'Formation created.');
-    }
+    Formation::updateOrCreate(
+        ['id' => $this->formationId],
+        ['intitule' => $this->intitule, 'duree' => $this->duree]
+    );
+
+    $this->showModal = false;
+    $this->reset(['formationId', 'intitule', 'duree']);
+    session()->flash('success', $isEdit ? 'Formation updated.' : 'Formation created.');
+}
 
     public function confirmDelete(int $id): void
     {
